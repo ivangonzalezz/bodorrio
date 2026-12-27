@@ -56,18 +56,30 @@ html.sobre-visible { overscroll-behavior: none; }
   background: url("sobre.jpg") center / 100% 100% no-repeat;
 }
 .entrada:not([hidden]):not(.abriendo) + .invitacion { visibility: hidden; }
+.entrada.abriendo:not([hidden]) + .invitacion > :not(.portada) { visibility: hidden; }
 
 @media (max-width: 49rem), (hover: none) and (pointer: coarse) {
+  html {
+    --margen-superior-sobre: 1px;
+    --margen-inferior-sobre: 1px;
+  }
+  @supports (-webkit-touch-callout: none) {
+    html {
+      --margen-superior-sobre: max(1px, env(safe-area-inset-top, 0px));
+      /* Mantiene el papel detrás de la barra flotante durante el deslizamiento. */
+      --margen-inferior-sobre: max(6rem, env(safe-area-inset-bottom, 0px));
+    }
+  }
   html.sobre-visible {
     background: var(--papel-sobre) url("sobre.jpg") center top / 100% 100vh no-repeat;
-    background-size: 100% 100lvh;
+    background-size: 100% calc(100lvh + var(--margen-inferior-sobre));
   }
   .entrada {
     /* Safari puede extender el contenido de la página bajo sus barras. */
     position: absolute;
-    inset: -1px -1px auto;
-    height: calc(100vh + 2px);
-    height: calc(100lvh + 2px);
+    inset: calc(0px - var(--margen-superior-sobre)) -1px auto;
+    height: calc(100vh + var(--margen-superior-sobre) + var(--margen-inferior-sobre));
+    height: calc(100lvh + var(--margen-superior-sobre) + var(--margen-inferior-sobre));
   }
   .entrada:not(.abriendo) { background-color: var(--papel-sobre); }
   .entrada .sobre { width: 100%; }
@@ -350,8 +362,6 @@ h1:focus { outline: none; }
   line-height: 1.1;
 }
 
-footer { padding: 2rem 1rem 3rem; }
-footer button { margin-top: .5rem; border: 0; padding: .7rem; text-decoration: underline; text-underline-offset: .2em; background: none; cursor: pointer; }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation: none !important; transition: none !important; }
 }

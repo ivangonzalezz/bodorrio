@@ -3,7 +3,6 @@ const sobre = document.querySelector('#sobre');
 const cuerpoSobre = document.querySelector('.cuerpo-sobre');
 const invitacion = document.querySelector('#invitacion');
 const nombres = document.querySelector('#nombres');
-const repetir = document.querySelector('#repetir');
 const colorNavegador = document.querySelector('meta[name="theme-color"]');
 const colorSobre = colorNavegador.content;
 const movimientoReducido = window.matchMedia('(prefers-reduced-motion: reduce)');
@@ -51,10 +50,4 @@ sobre.addEventListener('click', () => {
   cierreDeApertura = window.setTimeout(mostrarInvitacion, 3600);
 });
 
-repetir.addEventListener('click', () => {
-  mostrarSobre();
-  sobre.focus({ preventScroll: true });
-});
-
-repetir.hidden = false;
 mostrarSobre();
