@@ -22,6 +22,7 @@ function mostrarInvitacion() {
   entrada.hidden = true;
   invitacion.inert = false;
   document.documentElement.classList.remove('sobre-visible');
+  window.scrollTo(0, 0);
   if (document.activeElement === sobre || document.activeElement === document.body) {
     nombres.focus({ preventScroll: true });
   }

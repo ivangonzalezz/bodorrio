@@ -23,7 +23,6 @@
 :root {
   color-scheme: light;
   --marfil: #f7eedc;
-  --color-sobre: #c1c79f;
   --oliva: #3e482a;
   --papel: radial-gradient(ellipse at 42% 34%, #fff8e9, var(--marfil) 76%);
   --letra-titulos: "Cormorant Garamond", Georgia, serif;
@@ -52,11 +51,18 @@ button:focus-visible { outline: 2px solid #48552e; outline-offset: 6px; }
 html.sobre-visible, html.sobre-visible body { overflow: hidden; }
 html.sobre-visible { overscroll-behavior: none; }
 .entrada:not(.abriendo) { background: #e8e2d5; }
-.entrada:not(.abriendo) .sobre { background-color: var(--color-sobre); }
+.entrada:not(.abriendo) .sobre {
+  background: url("sobre.jpg") center / 100% 100% no-repeat;
+}
 .entrada:not([hidden]):not(.abriendo) + .invitacion { visibility: hidden; }
 
-@media (max-width: 49rem) {
-  html.sobre-visible, .entrada:not(.abriendo) { background: var(--color-sobre); }
+@media (max-width: 49rem), (hover: none) and (pointer: coarse) {
+  .entrada {
+    inset: -1px;
+    height: calc(100% + 2px);
+    min-height: calc(100dvh + 2px);
+  }
+  .entrada .sobre { width: 100%; }
 }
 
 .rama {
@@ -123,6 +129,7 @@ html.sobre-visible { overscroll-behavior: none; }
 .invitacion {
   width: min(100%, 49rem);
   margin-inline: auto;
+  padding-inline: env(safe-area-inset-left, 0px) env(safe-area-inset-right, 0px);
   background: var(--papel);
   box-shadow: 0 0 3rem #50472b17;
   text-align: center;
