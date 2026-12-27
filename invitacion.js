@@ -4,6 +4,8 @@ const cuerpoSobre = document.querySelector('.cuerpo-sobre');
 const invitacion = document.querySelector('#invitacion');
 const nombres = document.querySelector('#nombres');
 const repetir = document.querySelector('#repetir');
+const colorNavegador = document.querySelector('meta[name="theme-color"]');
+const colorSobre = colorNavegador.content;
 const movimientoReducido = window.matchMedia('(prefers-reduced-motion: reduce)');
 let cierreDeApertura;
 
@@ -13,6 +15,7 @@ function mostrarSobre() {
   entrada.classList.remove('abriendo');
   entrada.hidden = false;
   document.documentElement.classList.add('sobre-visible');
+  colorNavegador.content = colorSobre;
   sobre.removeAttribute('aria-disabled');
   sobre.setAttribute('aria-expanded', 'false');
 }
@@ -22,6 +25,7 @@ function mostrarInvitacion() {
   entrada.hidden = true;
   invitacion.inert = false;
   document.documentElement.classList.remove('sobre-visible');
+  colorNavegador.content = '#f7eedc';
   window.scrollTo(0, 0);
   if (document.activeElement === sobre || document.activeElement === document.body) {
     nombres.focus({ preventScroll: true });

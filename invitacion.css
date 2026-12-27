@@ -23,6 +23,7 @@
 :root {
   color-scheme: light;
   --marfil: #f7eedc;
+  --papel-sobre: #b6ba8f;
   --oliva: #3e482a;
   --papel: radial-gradient(ellipse at 42% 34%, #fff8e9, var(--marfil) 76%);
   --letra-titulos: "Cormorant Garamond", Georgia, serif;
@@ -57,11 +58,18 @@ html.sobre-visible { overscroll-behavior: none; }
 .entrada:not([hidden]):not(.abriendo) + .invitacion { visibility: hidden; }
 
 @media (max-width: 49rem), (hover: none) and (pointer: coarse) {
-  .entrada {
-    inset: -1px;
-    height: calc(100% + 2px);
-    min-height: calc(100dvh + 2px);
+  html.sobre-visible {
+    background: var(--papel-sobre) url("sobre.jpg") center top / 100% 100vh no-repeat;
+    background-size: 100% 100lvh;
   }
+  .entrada {
+    /* Safari puede extender el contenido de la página bajo sus barras. */
+    position: absolute;
+    inset: -1px -1px auto;
+    height: calc(100vh + 2px);
+    height: calc(100lvh + 2px);
+  }
+  .entrada:not(.abriendo) { background-color: var(--papel-sobre); }
   .entrada .sobre { width: 100%; }
 }
 
