@@ -1,13 +1,20 @@
 <!doctype html>
-<html lang="es">
+<html lang="es" class="sobre-visible">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#f7eedc">
   <meta name="description" content="Vista previa de una invitación de boda con sobre animado.">
   <title>Mónica e Ivan · Invitación</title>
-  <link rel="stylesheet" href="invitacion.css">
+  <link rel="stylesheet" href="invitacion.css?v=2">
   <script src="invitacion.js" defer></script>
+  <noscript>
+    <style>
+      #entrada { display: none; }
+      #invitacion { visibility: visible; }
+      html.sobre-visible, html.sobre-visible body { overflow: visible; }
+    </style>
+  </noscript>
 </head>
 <body>
   <svg class="recursos" aria-hidden="true" width="0" height="0">
@@ -22,7 +29,7 @@
     </defs>
   </svg>
   <main>
-    <div class="entrada" id="entrada" hidden>
+    <div class="entrada" id="entrada">
       <button class="sobre" id="sobre" type="button" aria-label="Abrir la invitación" aria-controls="invitacion" aria-expanded="false">
         <svg class="cuerpo-sobre" aria-hidden="true" viewBox="0 0 480 350" preserveAspectRatio="none">
           <g clip-path="url(#corte-cuerpo)">
