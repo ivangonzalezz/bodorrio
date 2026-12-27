@@ -1,0 +1,262 @@
+@font-face {
+  font-family: Allura;
+  src: url("fonts/allura.woff2") format("woff2");
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Cormorant Garamond";
+  src: url("fonts/cormorantgaramond.woff2") format("woff2");
+  font-style: normal;
+  font-weight: 500;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Source Sans 3";
+  src: url("fonts/sourcesans3.woff2") format("woff2");
+  font-style: normal;
+  font-weight: 400 500;
+  font-display: swap;
+}
+
+:root {
+  color-scheme: light;
+  --marfil: #f7eedc;
+  --oliva: #3e482a;
+  --papel: radial-gradient(ellipse at 42% 34%, #fff8e9, var(--marfil) 76%);
+  --letra-titulos: "Cormorant Garamond", Georgia, serif;
+  font-family: "Source Sans 3", system-ui, sans-serif;
+  color: var(--oliva);
+  background: #e8e2d5;
+}
+* { box-sizing: border-box; }
+body { margin: 0; }
+[hidden] { display: none !important; }
+button { font: inherit; color: inherit; }
+button:focus-visible { outline: 2px solid #48552e; outline-offset: 6px; }
+
+.recursos { position: absolute; }
+.entrada {
+  position: fixed;
+  inset: 0;
+  z-index: 3;
+  display: grid;
+  grid-template-rows: minmax(0, 1fr);
+  justify-items: center;
+  overflow: hidden;
+}
+html.sobre-visible, html.sobre-visible body { overflow: hidden; }
+html.sobre-visible { overscroll-behavior: none; }
+
+.rama {
+  position: absolute;
+  pointer-events: none;
+  mix-blend-mode: multiply;
+}
+.rama-superior {
+  top: 0;
+  left: 0;
+  width: clamp(8rem, 36vw, 17rem);
+  mask-image: radial-gradient(ellipse 96% 102% at 0 0, #000 63%, transparent 100%);
+}
+.rama-derecha {
+  top: 0;
+  right: 0;
+  width: clamp(7rem, 31vw, 14rem);
+  mask-image: radial-gradient(ellipse 96% 102% at 100% 0, #000 63%, transparent 100%);
+}
+
+.sobre {
+  position: relative;
+  width: min(100%, 49rem);
+  height: 100%;
+  border: 0;
+  padding: 0;
+  background: transparent;
+  cursor: pointer;
+  perspective: 1450px;
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+}
+.sobre:focus-visible { outline-offset: -6px; }
+.cuerpo-sobre, .solapa {
+  position: absolute;
+  inset: 0;
+  display: block;
+  pointer-events: none;
+  width: 100%;
+  height: 100%;
+}
+.solapa {
+  -webkit-transform-style: preserve-3d;
+  transform-style: preserve-3d;
+  transform-origin: 50% 0;
+}
+.papel-solapa { display: block; width: 100%; height: 100%; }
+.sello {
+  position: absolute;
+  width: clamp(5.5rem, 27vw, 9.5rem);
+  top: 54.5%;
+  left: 50%;
+  transform: translate(-50%, -50%) translateZ(1px);
+  -webkit-backface-visibility: hidden;
+  backface-visibility: hidden;
+}
+.abriendo .sobre { cursor: default; }
+.abriendo .solapa { animation: levantar 1820ms cubic-bezier(.43,.11,.34,1) both; }
+.abriendo .cuerpo-sobre { animation: bajar-sobre 1780ms cubic-bezier(.42,.10,.32,1) 1010ms both; }
+
+@keyframes levantar { to { transform: rotateX(118deg); } }
+@keyframes bajar-sobre { to { transform: translateY(100%); } }
+
+.invitacion {
+  width: min(100%, 49rem);
+  margin-inline: auto;
+  background: var(--papel);
+  box-shadow: 0 0 3rem #50472b17;
+  text-align: center;
+}
+.portada {
+  position: relative;
+  overflow: hidden;
+  background: var(--papel);
+}
+.titular { position: relative; padding: clamp(6.7rem, 20vw, 10.2rem) 1rem 1rem; }
+h1, p { margin: 0; }
+h1 {
+  font-family: Allura, Georgia, serif;
+  font-size: clamp(2.85rem, 12.2vw, 5.8rem);
+  font-weight: 400;
+  line-height: 1.13;
+  text-wrap: balance;
+}
+h1:focus { outline: none; }
+.titular time { display: block; margin-top: .8rem; font-size: clamp(1.06rem, 4vw, 1.5rem); }
+.retrato {
+  display: block;
+  width: 100%;
+  height: auto;
+  mask-image: linear-gradient(to bottom, transparent, #000 3%, #000 97%, transparent);
+}
+.bienvenida {
+  padding: clamp(2.8rem, 8vw, 4.5rem) clamp(1.5rem, 6vw, 3rem);
+}
+.bienvenida p {
+  max-width: 31rem;
+  margin-inline: auto;
+  font-size: clamp(1.1rem, 3.8vw, 1.3rem);
+  line-height: 1.65;
+  text-wrap: pretty;
+}
+.bienvenida strong {
+  display: block;
+  margin-bottom: .45em;
+  font-family: var(--letra-titulos);
+  font-size: clamp(2.2rem, 7vw, 3.35rem);
+  font-weight: 500;
+  line-height: 1.1;
+}
+.lugar {
+  position: relative;
+  display: grid;
+  justify-items: center;
+  align-items: start;
+  min-height: clamp(35rem, 150vw, 46rem);
+  padding: clamp(2.4rem, 6vw, 4rem) 1.15rem 2rem;
+}
+.jardin {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 57%;
+  mask-image: linear-gradient(to bottom, transparent, #000 3%, #000 96%, transparent);
+}
+.tarjeta-lugar {
+  position: relative;
+  isolation: isolate;
+  width: min(100%, 20rem);
+  padding: clamp(1.25rem, 4vw, 1.65rem) clamp(.9rem, 4vw, 1.4rem);
+  border-radius: 1.1rem;
+}
+.tarjeta-lugar::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  border-radius: inherit;
+  background: #fff8ebf5;
+  filter: blur(2px);
+}
+.tarjeta-lugar h2 {
+  margin: 0;
+  font-family: var(--letra-titulos);
+  font-size: clamp(1.8rem, 5.3vw, 2.25rem);
+  font-weight: 500;
+  line-height: 1.08;
+}
+.municipio-lugar {
+  margin-top: .35rem;
+  font-size: .92rem;
+  color: #565c43;
+}
+.fecha-lugar {
+  margin-top: .75rem;
+  font-size: 1rem;
+  line-height: 1.45;
+}
+.fecha-lugar span {
+  display: inline-block;
+  margin-top: .12rem;
+  font-size: 1.3rem;
+}
+.enlace-mapa {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  margin-top: .8rem;
+  padding: .5rem 1.2rem;
+  font-weight: 500;
+  color: #fff8eb;
+  background: var(--oliva);
+  border: 1px solid var(--oliva);
+  border-radius: .2rem;
+  text-decoration: none;
+}
+.enlace-mapa:hover { color: var(--oliva); background: transparent; }
+.enlace-mapa:focus-visible { outline: 2px solid var(--oliva); outline-offset: 4px; }
+
+.despedida {
+  position: relative;
+  margin-top: clamp(.55rem, 2vw, 1.25rem);
+}
+.despedida img {
+  display: block;
+  width: 100%;
+  height: auto;
+  max-height: 73.5rem;
+  object-fit: cover;
+  object-position: center 62%;
+  mask-image: linear-gradient(to bottom, transparent, #000 3%, #000 96%, transparent);
+}
+.despedida h2 {
+  position: absolute;
+  z-index: 1;
+  inset: 30% 1rem auto;
+  margin: 0;
+  color: #333d2b;
+  font-family: var(--letra-titulos);
+  font-size: clamp(2.15rem, 8.5vw, 3.4rem);
+  font-weight: 500;
+  line-height: 1.1;
+}
+
+footer { padding: 2rem 1rem 3rem; }
+footer button { margin-top: .5rem; border: 0; padding: .7rem; text-decoration: underline; text-underline-offset: .2em; background: none; cursor: pointer; }
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+}

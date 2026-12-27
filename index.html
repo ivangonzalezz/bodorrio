@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f7eedc">
+  <meta name="description" content="Vista previa de una invitación de boda con sobre animado.">
+  <title>Mónica e Ivan · Invitación</title>
+  <link rel="stylesheet" href="invitacion.css">
+  <script src="invitacion.js" defer></script>
+</head>
+<body>
+  <svg class="recursos" aria-hidden="true" width="0" height="0">
+    <defs>
+      <image id="acuarela" href="acuarela.jpg" width="1536" height="1024"/>
+      <image id="buganvilla" href="buganvilla.jpg" width="1536" height="1024"/>
+      <clipPath id="recorte-buganvilla-izquierda"><path d="M777 64H1115V234H932V310H777Z"/></clipPath>
+      <clipPath id="recorte-buganvilla-derecha"><path d="M1248 64H1524V314H1380V234H1248Z"/></clipPath>
+      <image id="sobre-acuarela" href="sobre.jpg" width="480" height="350" preserveAspectRatio="none"/>
+      <clipPath id="corte-cuerpo"><path d="M0 75 240 190 480 75V350H0Z"/></clipPath>
+      <clipPath id="corte-solapa"><path d="M0 0H480V76L240 192 0 76Z"/></clipPath>
+    </defs>
+  </svg>
+  <main>
+    <div class="entrada" id="entrada" hidden>
+      <button class="sobre" id="sobre" type="button" aria-label="Abrir la invitación" aria-controls="invitacion" aria-expanded="false">
+        <svg class="cuerpo-sobre" aria-hidden="true" viewBox="0 0 480 350" preserveAspectRatio="none">
+          <g clip-path="url(#corte-cuerpo)">
+            <svg y="75" width="480" height="275" viewBox="77 0 326 107" preserveAspectRatio="none">
+              <use href="#sobre-acuarela"/>
+            </svg>
+            <path d="M0 75 240 190 480 75V350H0Z" fill="#435034" opacity=".12"/>
+          </g>
+        </svg>
+        <span class="solapa" aria-hidden="true">
+          <svg class="papel-solapa" viewBox="0 0 480 350" preserveAspectRatio="none">
+            <g clip-path="url(#corte-solapa)">
+              <use href="#sobre-acuarela"/>
+            </g>
+          </svg>
+          <img class="sello" src="sello-m-i.png" alt="">
+        </span>
+      </button>
+    </div>
+
+    <article id="invitacion" class="invitacion">
+      <header class="portada">
+        <svg class="rama rama-superior" aria-hidden="true" viewBox="777 64 338 246">
+          <use href="#buganvilla" clip-path="url(#recorte-buganvilla-izquierda)"/>
+        </svg>
+        <svg class="rama rama-derecha" aria-hidden="true" viewBox="1248 64 276 250">
+          <use href="#buganvilla" clip-path="url(#recorte-buganvilla-derecha)"/>
+        </svg>
+        <div class="titular">
+          <h1 id="nombres" tabindex="-1">Mónica e Ivan</h1>
+          <time datetime="2027-09-17">17 de septiembre de 2027</time>
+        </div>
+        <img class="retrato" src="retrato-monica-ivan.jpg" width="1448" height="1086" alt="Mónica e Ivan abrazados y sonriendo, en un retrato en acuarela.">
+      </header>
+
+      <section class="bienvenida" aria-label="Bienvenida">
+        <p><strong>¡Nos casamos!</strong> Nos hace mucha ilusión celebrar este día con vosotros. Queremos reunir a nuestra familia y amigos, brindar por el amor y disfrutar juntos de este día tan especial.</p>
+      </section>
+
+      <section class="lugar" aria-labelledby="nombre-lugar">
+        <img class="jardin" src="jardin-casa-fuster.jpg" width="1024" height="1536" loading="lazy" decoding="async" alt="El jardín de Masía Casa Fuster pintado en acuarela.">
+        <div class="tarjeta-lugar">
+          <h2 id="nombre-lugar">Masía Casa Fuster</h2>
+          <p class="municipio-lugar">Sant Cugat del Vallés</p>
+          <p class="fecha-lugar"><time datetime="2027-09-17T13:30:00+02:00">Viernes, 17 de septiembre de 2027<br><span>13:30 h</span></time></p>
+          <a class="enlace-mapa" href="https://www.google.com/maps/dir/?api=1&amp;destination=41.4760212%2C2.0991607" target="_blank" rel="noopener noreferrer" aria-label="Cómo llegar a Masía Casa Fuster en Google Maps (se abre en otra pestaña)">Cómo llegar</a>
+        </div>
+      </section>
+
+      <section class="despedida" aria-labelledby="os-esperamos">
+        <h2 id="os-esperamos">¡Os esperamos!</h2>
+        <img src="os-esperamos.jpg" width="941" height="1672" loading="lazy" decoding="async" alt="Mónica e Ivan abrazados junto a su perro blanco, frente a las colinas al atardecer, en acuarela.">
+      </section>
+      <footer>
+        <button id="repetir" type="button" hidden>Volver a ver la apertura</button>
+      </footer>
+    </article>
+  </main>
+</body>
+</html>
