@@ -49,14 +49,14 @@ button:focus-visible { outline: 2px solid #48552e; outline-offset: 6px; }
   justify-items: center;
   overflow: hidden;
 }
-html.sobre-visible, html.sobre-visible body { overflow: hidden; }
-html.sobre-visible { overscroll-behavior: none; }
+html.sobre-cerrado, html.sobre-cerrado body { overflow: hidden; }
+html.sobre-cerrado { overscroll-behavior: none; }
 .entrada:not(.abriendo) { background: #e8e2d5; }
 .entrada:not(.abriendo) .sobre {
   background: url("sobre.jpg") center / 100% 100% no-repeat;
 }
 .entrada:not([hidden]):not(.abriendo) + .invitacion { visibility: hidden; }
-.entrada.abriendo:not([hidden]) + .invitacion > :not(.portada) { visibility: hidden; }
+.entrada.abriendo { pointer-events: none; }
 
 @media (max-width: 49rem), (hover: none) and (pointer: coarse) {
   html {

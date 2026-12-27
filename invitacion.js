@@ -13,23 +13,31 @@ function mostrarSobre() {
   invitacion.inert = true;
   entrada.classList.remove('abriendo');
   entrada.hidden = false;
-  document.documentElement.classList.add('sobre-visible');
+  document.documentElement.classList.add('sobre-visible', 'sobre-cerrado');
   colorNavegador.content = colorSobre;
   sobre.removeAttribute('aria-disabled');
   sobre.setAttribute('aria-expanded', 'false');
 }
 
+function habilitarInvitacion() {
+  invitacion.inert = false;
+  document.documentElement.classList.remove('sobre-cerrado');
+}
+
 function mostrarInvitacion() {
   window.clearTimeout(cierreDeApertura);
   entrada.hidden = true;
-  invitacion.inert = false;
+  habilitarInvitacion();
   document.documentElement.classList.remove('sobre-visible');
   colorNavegador.content = '#f7eedc';
-  window.scrollTo(0, 0);
   if (document.activeElement === sobre || document.activeElement === document.body) {
     nombres.focus({ preventScroll: true });
   }
 }
+
+cuerpoSobre.addEventListener('animationstart', evento => {
+  if (evento.animationName === 'bajar-sobre') habilitarInvitacion();
+});
 
 cuerpoSobre.addEventListener('animationend', evento => {
   if (evento.animationName === 'bajar-sobre') mostrarInvitacion();
