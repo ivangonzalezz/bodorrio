@@ -1,0 +1,51 @@
+.ceremonia, .lugar {
+  --margen-tarjeta: clamp(.65rem, 3vw, 1.5rem);
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  align-items: start;
+}
+.ateneu {
+  grid-area: 1 / 1;
+  display: block;
+  width: 100%;
+  height: auto;
+  mask-image: linear-gradient(to bottom, transparent, #000 5%, #000 86%, transparent);
+}
+.ceremonia .tarjeta-lugar {
+  grid-area: 1 / 1;
+  justify-self: end;
+  margin: var(--margen-tarjeta) var(--margen-tarjeta) 0;
+}
+.tipo-evento {
+  margin-bottom: .3rem;
+  color: #565c43;
+  font-size: .75rem;
+  letter-spacing: .08em;
+  text-transform: uppercase;
+}
+.lugar {
+  justify-items: start;
+  padding: var(--margen-tarjeta) var(--margen-tarjeta) 2rem;
+}
+.tarjeta-lugar {
+  width: fit-content;
+  max-width: min(46vw, 11rem);
+  padding: .7rem .75rem;
+  border-radius: .85rem;
+}
+.tarjeta-lugar h2 { font-size: clamp(1.25rem, 4.8vw, 1.55rem); }
+.municipio-lugar {
+  margin-top: .25rem;
+  font-size: .85rem;
+}
+.fecha-lugar {
+  margin-top: .4rem;
+  font-size: .95rem;
+  line-height: 1.3;
+}
+.fecha-lugar span { font-size: 1.15rem; }
+.enlace-mapa {
+  margin-top: .45rem;
+  padding: .35rem .65rem;
+  font-size: .9rem;
+}
