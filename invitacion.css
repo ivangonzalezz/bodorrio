@@ -170,6 +170,15 @@ h1 {
 }
 h1:focus { outline: none; }
 .titular time { display: block; margin-top: .8rem; font-size: clamp(1.06rem, 4vw, 1.5rem); }
+.idioma {
+  display: inline-flex;
+  align-items: center;
+  min-height: 2.75rem;
+  padding-inline: .75rem;
+  color: inherit;
+  font-size: .9rem;
+  text-underline-offset: .2em;
+}
 .retrato {
   display: block;
   width: 100%;

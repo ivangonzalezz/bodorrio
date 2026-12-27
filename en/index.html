@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="en" class="sobre-visible sobre-cerrado">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#b6ba8f">
+  <meta name="description" content="Join Mónica and Ivan for their wedding on 17 September 2027 at Masía Casa Fuster.">
+  <title>Mónica &amp; Ivan · Wedding invitation</title>
+  <script>
+    if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
+  </script>
+  <link rel="stylesheet" href="../invitacion.css?v=9">
+  <script src="../invitacion.js?v=8" defer></script>
+  <noscript>
+    <style>
+      #entrada { display: none; }
+      #invitacion { visibility: visible; }
+      html.sobre-visible, html.sobre-visible body { overflow: visible; background: #e8e2d5; }
+    </style>
+  </noscript>
+</head>
+<body>
+  <svg class="recursos" aria-hidden="true" width="0" height="0">
+    <defs>
+      <image id="acuarela" href="../acuarela.jpg" width="1536" height="1024"/>
+      <image id="buganvilla" href="../buganvilla.jpg" width="1536" height="1024"/>
+      <clipPath id="recorte-buganvilla-izquierda"><path d="M777 64H1115V234H932V310H777Z"/></clipPath>
+      <clipPath id="recorte-buganvilla-derecha"><path d="M1248 64H1524V314H1380V234H1248Z"/></clipPath>
+      <image id="sobre-acuarela" href="../sobre.jpg" width="480" height="350" preserveAspectRatio="none"/>
+      <clipPath id="corte-cuerpo"><path d="M0 75 240 190 480 75V350H0Z"/></clipPath>
+      <clipPath id="corte-solapa"><path d="M0 0H480V76L240 192 0 76Z"/></clipPath>
+    </defs>
+  </svg>
+  <main>
+    <div class="entrada" id="entrada">
+      <button class="sobre" id="sobre" type="button" aria-label="Open the invitation" aria-controls="invitacion" aria-expanded="false">
+        <svg class="cuerpo-sobre" aria-hidden="true" viewBox="0 0 480 350" preserveAspectRatio="none">
+          <g clip-path="url(#corte-cuerpo)">
+            <svg y="75" width="480" height="275" viewBox="77 0 326 107" preserveAspectRatio="none">
+              <use href="#sobre-acuarela"/>
+            </svg>
+            <path d="M0 75 240 190 480 75V350H0Z" fill="#435034" opacity=".12"/>
+          </g>
+        </svg>
+        <span class="solapa" aria-hidden="true">
+          <svg class="papel-solapa" viewBox="0 0 480 350" preserveAspectRatio="none">
+            <g clip-path="url(#corte-solapa)">
+              <use href="#sobre-acuarela"/>
+            </g>
+          </svg>
+          <img class="sello" src="../sello-m-i.png" alt="">
+        </span>
+      </button>
+    </div>
+
+    <article id="invitacion" class="invitacion">
+      <header class="portada">
+        <svg class="rama rama-superior" aria-hidden="true" viewBox="777 64 338 246">
+          <use href="#buganvilla" clip-path="url(#recorte-buganvilla-izquierda)"/>
+        </svg>
+        <svg class="rama rama-derecha" aria-hidden="true" viewBox="1248 64 276 250">
+          <use href="#buganvilla" clip-path="url(#recorte-buganvilla-derecha)"/>
+        </svg>
+        <div class="titular">
+          <h1 id="nombres" tabindex="-1">Mónica &amp; Ivan</h1>
+          <time datetime="2027-09-17">17 September 2027</time>
+          <a class="idioma" href="../" lang="es" hreflang="es">Español</a>
+        </div>
+        <img class="retrato" src="../retrato-monica-ivan.jpg" width="1448" height="1086" alt="A watercolour portrait of Mónica and Ivan smiling and hugging.">
+      </header>
+
+      <section class="bienvenida" aria-label="Welcome">
+        <p><strong>We’re getting married!</strong> We’re so excited to celebrate with you. We’d love to bring our family and friends together, raise a toast to love and share this special day with you.</p>
+      </section>
+
+      <section class="lugar" aria-labelledby="nombre-lugar">
+        <img class="jardin" src="../jardin-casa-fuster.jpg" width="1024" height="1536" alt="A watercolour of the garden at Masía Casa Fuster.">
+        <div class="tarjeta-lugar">
+          <h2 id="nombre-lugar">Masía Casa Fuster</h2>
+          <p class="municipio-lugar">Sant Cugat del Vallés</p>
+          <p class="fecha-lugar"><time datetime="2027-09-17T13:00:00+02:00">Friday, 17 September 2027<br><span>1:00 pm</span></time></p>
+          <a class="enlace-mapa" href="https://www.google.com/maps/dir/?api=1&amp;destination=41.4760212%2C2.0991607" target="_blank" rel="noopener noreferrer" aria-label="Directions to Masía Casa Fuster in Google Maps (opens in a new tab)">Get directions</a>
+        </div>
+      </section>
+
+      <section class="aparcamiento" aria-labelledby="titulo-aparcamiento">
+        <h2 id="titulo-aparcamiento">Parking</h2>
+        <p>Parking is available on site.</p>
+        <div class="plano-aparcamiento">
+          <img src="../mapa-aparcamiento.jpg" width="1500" height="732" alt="Aerial view of the venue. The car park entrance is on the right, by the bend in the road.">
+          <span class="marca-aparcamiento" aria-hidden="true">
+            <span class="rotulo-aparcamiento">Car park entrance</span>
+            <span class="punto-aparcamiento"></span>
+          </span>
+        </div>
+      </section>
+
+      <section class="despedida" aria-labelledby="os-esperamos">
+        <h2 id="os-esperamos">We can’t wait to see you!</h2>
+        <img src="../os-esperamos.jpg" width="941" height="1672" alt="A watercolour of Mónica and Ivan hugging beside their white dog, with hills in the background at sunset.">
+      </section>
+    </article>
+  </main>
+</body>
+</html>
